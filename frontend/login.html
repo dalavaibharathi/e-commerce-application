@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Login</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="login-body">
+
+<div class="login-box">
+
+  <h1>CMR Shopping</h1>
+
+  <input type="email" id="loginEmail" placeholder="Email">
+
+  <input type="password" id="loginPassword" placeholder="Password">
+
+  <button onclick="loginUser()">Login</button>
+
+  <p>
+    New User?
+    <span onclick="showRegister()">
+      Register
+    </span>
+  </p>
+
+  <div id="registerBox">
+
+    <input type="text" id="registerName" placeholder="Full Name">
+
+    <input type="email" id="registerEmail" placeholder="Email">
+
+    <input type="password" id="registerPassword" placeholder="Password">
+
+    <button onclick="registerUser()">
+      Register
+    </button>
+
+  </div>
+
+</div>
+
+<script src="auth.js"></script>
+
+</body>
+</html>

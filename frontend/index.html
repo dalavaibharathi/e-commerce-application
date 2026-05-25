@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CMR Shopping</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+
+  <div class="header-top">
+
+    <h1>CMR Shopping</h1>
+
+    <div class="search-bar">
+      <input
+        type="text"
+        id="searchInput"
+        placeholder="Search Shirts, Sarees, Jumkas, Dresses..."
+        onkeyup="searchProducts()"
+      >
+    </div>
+
+  </div>
+
+  <nav class="meesho-tabs">
+
+    <button onclick="switchTab('home')" id="tab-home" class="active-tab">
+      🏠 Home
+    </button>
+
+    <button onclick="switchTab('categories')" id="tab-categories">
+      📁 Categories
+    </button>
+
+    <button onclick="switchTab('cart')" id="tab-cart">
+      🛒 Cart (<span id="cart-count">0</span>)
+    </button>
+
+    <button onclick="switchTab('orders')" id="tab-orders">
+      📦 My Orders
+    </button>
+
+    <button onclick="switchTab('account')" id="tab-account">
+      👤 Account
+    </button>
+
+  </nav>
+
+</header>
+
+<main class="main-content">
+
+  <!-- HOME -->
+
+  <section id="view-home" class="tab-view">
+
+    <div class="banner">
+      ⚡ Trending Mega Deals - Lowest Prices ⚡
+    </div>
+
+    <h2>All Products For You</h2>
+
+    <div class="products-grid" id="home-products">
+
+    
+
+      <div class="product-card">
+
+        <img
+          src="https://images.unsplash.com/photo-1521572267360-ee0c2909d518?auto=format&fit=crop&w=600&q=80"
+          alt="Men Shirt"
+          class="product-image"
+        >
+
+        <h3>Stylish Cotton Shirt</h3>
+
+        <p class="product-price">₹999</p>
+
+        <p class="product-details">
+          Material: Cotton <br>
+          Colour: Black <br>
+          Size: M, L, XL
+        </p>
+
+        <button class="cart-btn">
+          Add to Cart
+        </button>
+
+      </div>
+
+      
+
+      <div class="product-card">
+
+        <img
+          src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=600&q=80"
+          alt="Jewellery"
+          class="product-image"
+        >
+
+        <h3>Traditional Jumkas</h3>
+
+        <p class="product-price">₹499</p>
+
+        <p class="product-details">
+          Material: Gold Plated <br>
+          Colour: Golden <br>
+          Style: Traditional
+        </p>
+
+        <button class="cart-btn">
+          Add to Cart
+        </button>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- CATEGORIES -->
+
+  <section id="view-categories" class="tab-view" style="display:none;">
+
+    <h2>Browse Categories</h2>
+
+    <div class="category-buttons-row">
+
+      <button onclick="filterCategory('Women Wear')">
+        👗 Women Wear
+      </button>
+
+      <button onclick="filterCategory('Men Wear')">
+        👔 Men Wear
+      </button>
+
+      <button onclick="filterCategory('Kids Wear')">
+        🧸 Kids Wear
+      </button>
+
+      <button onclick="filterCategory('Jewellery')">
+        💍 Jewellery
+      </button>
+
+      <button onclick="filterCategory('Footwear')">
+        👟 Footwear
+      </button>
+
+      <button onclick="filterCategory('Watches')">
+        ⌚ Watches
+      </button>
+
+    </div>
+
+    <div class="products-grid" id="category-products">
+
+      <p class="select-prompt">
+        Please select a category above to view products.
+      </p>
+
+    </div>
+
+  </section>
+
+  <!-- CART -->
+
+  <section id="view-cart" class="tab-view" style="display:none;">
+
+    <h2>Your Shopping Cart</h2>
+
+    <div class="cart-layout">
+
+      <ul id="cart-items-list" class="cart-items-list"></ul>
+
+      <div class="cart-summary-box">
+
+        <h3>Price Details</h3>
+
+        <p>
+          Total Price:
+          <strong class="price-txt">
+            ₹<span id="total-price">0</span>
+          </strong>
+        </p>
+
+        <div class="payment-selection">
+
+          <label>Select Payment Option:</label>
+
+          <select id="paymentMethod">
+
+            <option value="Cash on Delivery">
+              Cash on Delivery (COD)
+            </option>
+
+            <option value="Online Payment">
+              Online Payment (UPI/Card)
+            </option>
+
+          </select>
+
+        </div>
+
+        <button class="order-btn" onclick="placeOrder()">
+          Place Order
+        </button>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- ORDERS -->
+
+  <section id="view-orders" class="tab-view" style="display:none;">
+
+    <h2>My Purchase History</h2>
+
+    <div id="my-orders-list" class="orders-container"></div>
+
+  </section>
+
+  <!-- ACCOUNT -->
+
+  <section id="view-account" class="tab-view" style="display:none;">
+
+    <h2>User Profile Account</h2>
+
+    <div id="account-info" class="account-card"></div>
+
+    <div id="admin-panel" class="admin-panel" style="display:none;">
+
+      <h2 class="admin-title">
+        Admin Console - Real-Time Order Messages
+      </h2>
+
+      <div id="admin-orders-list"></div>
+
+    </div>
+
+  </section>
+
+</main>
+
+<script src="script.js"></script>
+
+</body>
+</html>
